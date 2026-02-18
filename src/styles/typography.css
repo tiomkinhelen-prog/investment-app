@@ -1,0 +1,69 @@
+:root {
+  /* ===== Font Family ===== */
+  --font-family: 'Inter', sans-serif;
+
+  /* ===== Font Weights ===== */
+  --font-weight-light: 300;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --font-weight-extrabold: 800;
+
+  /* ===== Letter Spacing ===== */
+  --letter-spacing-display: -0.02em; /* -2% */
+  --letter-spacing-heading: -0.01em; /* -1% */
+  --letter-spacing-body: 0;
+
+  /* ===== Display ===== */
+  --font-size-display-128: 128px;
+  --line-height-display-128: 136px;
+
+  --font-size-display-96: 96px;
+  --line-height-display-96: 104px;
+
+  --font-size-display-82: 82px;
+  --line-height-display-82: 90px;
+
+  /* ===== Headings ===== */
+  --font-size-h1: 64px;
+  --line-height-h1: 74px;
+
+  --font-size-h2: 48px;
+  --line-height-h2: 60px;
+
+  --font-size-h3: 40px;
+  --line-height-h3: 52px;
+
+  --font-size-h4: 32px;
+  --line-height-h4: 40px;
+
+  --font-size-h5: 28px;
+  --line-height-h5: 36px;
+
+  --font-size-h6: 24px;
+  --line-height-h6: 32px;
+
+  /* ===== Body ===== */
+  --font-size-body-xl: 20px;
+  --line-height-body-xl: 28px;
+
+  --font-size-body-l: 18px;
+  --line-height-body-l: 28px;
+
+  --font-size-body-m: 16px;
+  --line-height-body-m: 24px;
+
+  --font-size-body-s: 14px;
+  --line-height-body-s: 20px;
+
+  --font-size-body-xs: 12px;
+  --line-height-body-xs: 18px;
+
+  /* ===== Caption & Footnote ===== */
+  --font-size-caption: 12px;
+  --line-height-caption: 16px;
+
+  --font-size-footnote: 8px;
+  --line-height-footnote: 10px;
+}
