@@ -228,18 +228,31 @@ function ShadeSwatch({ shade, hex, varName }) {
   )
 }
 
+/* ── Divider ── */
+function Divider() {
+  return (
+    <div style={{
+      width: '100%',
+      maxWidth: 2212,
+      height: 1,
+      backgroundColor: 'var(--color-grey-150)',
+    }} />
+  )
+}
+
 /* ── Color scale section ── */
 function ColorSection({ name, prefix, desc, shades }) {
   return (
-    <div style={{ marginBottom: 120 }}>
+    <div style={{ marginBottom: 40 }}>
       {/* Section title */}
       <div style={{
         fontFamily: 'var(--font-family)',
-        fontWeight: 'var(--font-weight-medium)',
-        fontSize: 40,
-        lineHeight: 'normal',
-        letterSpacing: 0.1,
+        fontWeight: 'var(--font-weight-bold)',
+        fontSize: 'var(--font-size-h5)',
+        lineHeight: 'var(--line-height-h5)',
         color: 'var(--color-grey-800)',
+        margin: 0,
+        marginBottom: 36,
       }}>
         {name}
       </div>
@@ -248,12 +261,11 @@ function ColorSection({ name, prefix, desc, shades }) {
       <div style={{
         fontFamily: 'var(--font-family)',
         fontWeight: 'var(--font-weight-regular)',
-        fontSize: 20,
-        lineHeight: '28px',
-        letterSpacing: 0.1,
+        fontSize: 'var(--font-size-body-m)',
+        lineHeight: 'var(--line-height-body-m)',
         color: 'var(--color-grey-700)',
         maxWidth: 1155,
-        marginTop: 35,
+        marginBottom: 36,
         whiteSpace: 'pre-wrap',
       }}>
         {desc}
@@ -263,8 +275,6 @@ function ColorSection({ name, prefix, desc, shades }) {
       <div style={{
         display: 'flex',
         gap: 33,
-        flexWrap: 'wrap',
-        marginTop: 45,
       }}>
         {shades.map((s) => (
           <ShadeSwatch
@@ -286,82 +296,71 @@ export default function Colors() {
       {/* ── Header (green banner) ── */}
       <div style={{
         backgroundColor: 'var(--color-green-50)',
-        borderTop: '14px solid var(--color-green-500)',
+        borderTop: '14px solid var(--color-green-600)',
         borderRadius: 'var(--radius-lg)',
-        padding: '53px 97px 55px',
-        marginBottom: 119,
+        padding: '40px 48px',
+        marginBottom: 40,
       }}>
-        {/* "Investment 360" */}
-        <div style={{
-          fontFamily: 'var(--font-family)',
-          fontWeight: 'var(--font-weight-bold)',
-          fontSize: 'var(--font-size-h6)',
-          lineHeight: 'var(--line-height-h6)',
-          letterSpacing: -0.24,
-          color: 'var(--color-grey-800)',
-        }}>
-          Investment 360
-        </div>
-
-        {/* Emoji + Title row */}
-        <div style={{
-          display: 'flex',
-          alignItems: 'baseline',
-          gap: 0,
-          marginTop: 88,
-        }}>
-          <span style={{
-            fontFamily: 'var(--font-family)',
-            fontWeight: 'var(--font-weight-light)',
-            fontSize: 'var(--font-size-display-96)',
-            lineHeight: 'var(--line-height-display-96)',
-            letterSpacing: -2,
-          }}>
-            {'\uD83C\uDFA8'}
-          </span>
-          <span style={{
-            fontFamily: 'var(--font-family)',
-            fontWeight: 'var(--font-weight-semibold)',
-            fontSize: 'var(--font-size-display-82)',
-            lineHeight: 'var(--line-height-display-82)',
-            letterSpacing: -2,
-            color: 'var(--color-grey-800)',
-            marginLeft: 37,
-          }}>
-            Colors
-          </span>
-        </div>
-
-        {/* Description */}
-        <div style={{
-          fontFamily: 'var(--font-family)',
-          fontWeight: 'var(--font-weight-regular)',
-          fontSize: 'var(--font-size-h6)',
-          lineHeight: 'var(--line-height-h6)',
-          letterSpacing: -0.24,
-          color: 'var(--color-grey-700)',
-          maxWidth: 1349,
-          marginTop: 56,
-          whiteSpace: 'pre-wrap',
-        }}>
-          The color system defines the visual foundation of the product's interface. It ensures consistency across all components, screens, and states, while supporting accessibility, brand recognition, and clear communication. Colors are organized into functional categories (UI, semantic, and data visualization) and governed by design tokens for scalability and multi-theme support.
-        </div>
-      </div>
-
-      {/* ── Color scale sections ── */}
-      {scales.map((scale) => (
-        <ColorSection key={scale.prefix} {...scale} />
-      ))}
-
-      {/* ── Foundation ── */}
-      <div style={{ marginBottom: 120 }}>
         <div style={{
           fontFamily: 'var(--font-family)',
           fontWeight: 'var(--font-weight-medium)',
-          fontSize: 40,
-          lineHeight: 'normal',
-          letterSpacing: 0.1,
+          fontSize: 'var(--font-size-body-s)',
+          lineHeight: 'var(--line-height-body-s)',
+          color: 'var(--color-green-700)',
+          marginBottom: 24,
+        }}>
+          Investment 360
+        </div>
+        <h2 style={{
+          fontFamily: 'var(--font-family)',
+          fontWeight: 'var(--font-weight-bold)',
+          fontSize: 'var(--font-size-h3)',
+          lineHeight: 'var(--line-height-h3)',
           color: 'var(--color-grey-800)',
+          margin: '0 0 24px',
+        }}>
+          {'\uD83C\uDFA8'} Colors
+        </h2>
+        <p style={{
+          fontFamily: 'var(--font-family)',
+          fontWeight: 'var(--font-weight-regular)',
+          fontSize: 'var(--font-size-body-m)',
+          lineHeight: 'var(--line-height-body-m)',
+          color: 'var(--color-grey-700)',
+          maxWidth: 1349,
+          margin: 0,
+        }}>
+          The color system defines the visual foundation of the product's interface. It ensures consistency across all components, screens, and states, while supporting accessibility, brand recognition, and clear communication. Colors are organized into functional categories (UI, semantic, and data visualization) and governed by design tokens for scalability and multi-theme support.
+        </p>
+      </div>
+
+      {/* ── Color scale sections ── */}
+      {scales.map((scale, i) => (
+        <div key={scale.prefix}>
+          <ColorSection {...scale} />
+          {i < scales.length - 1 && (
+            <div style={{ marginBottom: 40 }}>
+              <Divider />
+            </div>
+          )}
+        </div>
+      ))}
+
+      {/* ── Divider ── */}
+      <div style={{ marginBottom: 40 }}>
+        <Divider />
+      </div>
+
+      {/* ── Foundation ── */}
+      <div style={{ marginBottom: 40 }}>
+        <div style={{
+          fontFamily: 'var(--font-family)',
+          fontWeight: 'var(--font-weight-bold)',
+          fontSize: 'var(--font-size-h5)',
+          lineHeight: 'var(--line-height-h5)',
+          color: 'var(--color-grey-800)',
+          margin: 0,
+          marginBottom: 36,
         }}>
           Foundation
         </div>
@@ -369,12 +368,11 @@ export default function Colors() {
         <div style={{
           fontFamily: 'var(--font-family)',
           fontWeight: 'var(--font-weight-regular)',
-          fontSize: 20,
-          lineHeight: '28px',
-          letterSpacing: 0.1,
+          fontSize: 'var(--font-size-body-m)',
+          lineHeight: 'var(--line-height-body-m)',
           color: 'var(--color-grey-700)',
           maxWidth: 1155,
-          marginTop: 35,
+          marginBottom: 36,
         }}>
           White and black colors
         </div>
@@ -382,8 +380,6 @@ export default function Colors() {
         <div style={{
           display: 'flex',
           gap: 33,
-          flexWrap: 'wrap',
-          marginTop: 45,
         }}>
           {foundationSwatches.map((s) => (
             <div key={s.varName}>
@@ -420,15 +416,21 @@ export default function Colors() {
         </div>
       </div>
 
+      {/* ── Divider ── */}
+      <div style={{ marginBottom: 40 }}>
+        <Divider />
+      </div>
+
       {/* ── Gradient ── */}
-      <div style={{ marginBottom: 120 }}>
+      <div style={{ marginBottom: 40 }}>
         <div style={{
           fontFamily: 'var(--font-family)',
-          fontWeight: 'var(--font-weight-medium)',
-          fontSize: 40,
-          lineHeight: 'normal',
-          letterSpacing: 0.1,
+          fontWeight: 'var(--font-weight-bold)',
+          fontSize: 'var(--font-size-h5)',
+          lineHeight: 'var(--line-height-h5)',
           color: 'var(--color-grey-800)',
+          margin: 0,
+          marginBottom: 36,
         }}>
           Gradient
         </div>
@@ -436,8 +438,6 @@ export default function Colors() {
         <div style={{
           display: 'flex',
           gap: 33,
-          flexWrap: 'wrap',
-          marginTop: 45,
         }}>
           {gradientSwatches.map((s) => (
             <div key={s.label}>
