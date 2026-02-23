@@ -4,11 +4,14 @@ import TypographyPage from './pages/Typography'
 import Buttons from './pages/Buttons'
 import Links from './pages/Links'
 import Avatars from './pages/Avatars'
+import ButtonsDemo from './pages/ButtonsDemo'
+import SearchNotificationsDemo from './pages/SearchNotificationsDemo'
 
 const pages = [
   { key: 'colors', label: 'Colors', component: Colors },
   { key: 'typography', label: 'Typography', component: TypographyPage },
-  { key: 'buttons', label: 'Buttons', component: Buttons },
+  { key: 'buttons-demo', label: '👆🏻 Buttons + 🔗 Link + 📚 Button Group', component: ButtonsDemo },
+  { key: 'search-notifications', label: '🔎 Search + 🔔 Notification', component: SearchNotificationsDemo },
   { key: 'links', label: 'Links', component: Links },
   { key: 'avatars', label: 'Avatars', component: Avatars },
 ]

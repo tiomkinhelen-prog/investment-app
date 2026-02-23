@@ -3,161 +3,97 @@ import Typography from '../components/ui/Typography'
 /* ---------- data ---------- */
 
 const weights = [
-  { key: 'extrabold', label: 'Extra Bold', num: '800' },
-  { key: 'bold', label: 'Bold', num: '700' },
-  { key: 'semibold', label: 'Semi Bold', num: '600' },
-  { key: 'medium', label: 'Medium', num: '500' },
-  { key: 'regular', label: 'Regular', num: '400' },
-  { key: 'light', label: 'Light', num: '300' },
+  { key: 'extrabold', label: 'Extra Bold' },
+  { key: 'bold', label: 'Bold' },
+  { key: 'semibold', label: 'Semi Bold' },
+  { key: 'medium', label: 'Medium' },
+  { key: 'regular', label: 'Regular' },
+  { key: 'light', label: 'Light' },
 ];
 
-const displayVariants = [
-  { variant: 'display-128', size: '128', lineHeight: '136', tracking: '-2%' },
-  { variant: 'display-96', size: '96', lineHeight: '104', tracking: '-2%' },
-  { variant: 'display-82', size: '82', lineHeight: '90', tracking: '-2%' },
+const displayRows = [
+  { variant: 'display-128', spec: 'Size: 128 / Line-height: 136 / Letter spacing: -2%', text: 'Display' },
+  { variant: 'display-96', spec: 'Size: 96 / Line-height: 104 / Letter spacing: -2%', text: 'Display' },
+  { variant: 'display-82', spec: 'Size: 82 / Line-height: 90 / Letter spacing: -2%', text: 'Display' },
 ];
 
-const headingVariants = [
-  { variant: 'h1', tag: 'H1', size: '64', lineHeight: '74', tracking: '-2%' },
-  { variant: 'h2', tag: 'H2', size: '48', lineHeight: '60', tracking: '-1%' },
-  { variant: 'h3', tag: 'H3', size: '40', lineHeight: '52', tracking: '-1%' },
-  { variant: 'h4', tag: 'H4', size: '32', lineHeight: '40', tracking: '-1%' },
-  { variant: 'h5', tag: 'H5', size: '28', lineHeight: '36', tracking: '-1%' },
-  { variant: 'h6', tag: 'H6', size: '24', lineHeight: '32', tracking: '-1%' },
+const headingRows = [
+  { variant: 'h1', spec: 'Size: 64 / Line-height: 74 / Letter spacing: -2%', text: 'H1 - Heading' },
+  { variant: 'h2', spec: 'Size: 48 / Line-height: 60 / Letter spacing: -1%', text: 'H2 - Heading' },
+  { variant: 'h3', spec: 'Size: 40 / Line-height: 52 / Letter spacing: -1%', text: 'H3 - Heading' },
+  { variant: 'h4', spec: 'Size: 32 / Line-height: 40 / Letter spacing: -1%', text: 'H4 - Heading' },
+  { variant: 'h5', spec: 'Size: 28 / Line-height: 36 / Letter spacing: -1%', text: 'H5 - Heading' },
+  { variant: 'h6', spec: 'Size: 24 / Line-height: 32 / Letter spacing: -1%', text: 'H6 - Heading' },
 ];
 
-const bodyVariants = [
-  { variant: 'body-xl', name: 'Body XL', size: '20', lineHeight: '28' },
-  { variant: 'body-l', name: 'Body L', size: '18', lineHeight: '28' },
-  { variant: 'body-m', name: 'Body M', size: '16', lineHeight: '24' },
-  { variant: 'body-s', name: 'Body S', size: '14', lineHeight: '20' },
-  { variant: 'body-xs', name: 'Body XS', size: '12', lineHeight: '18' },
+const bodyRows = [
+  { variant: 'body-xl', spec: 'Size: 20 / Line-height: 28', text: 'Body XL' },
+  { variant: 'body-l', spec: 'Size: 18 / Line-height: 28', text: 'Body L' },
+  { variant: 'body-m', spec: 'Size: 16 / Line-height: 24', text: 'Body M' },
+  { variant: 'body-s', spec: 'Size: 14 / Line-height: 20', text: 'Body S' },
+  { variant: 'body-xs', spec: 'Size: 12 / Line-height: 18', text: 'Body XS' },
 ];
 
-const captionVariants = [
-  { variant: 'caption', name: 'Caption', size: '12', lineHeight: '16', note: 'Uppercase' },
-  { variant: 'footnote', name: 'Footnote', size: '8', lineHeight: '10' },
+const captionRows = [
+  { variant: 'caption', spec: 'Size: 12 / Line-height: 16', text: 'Caption 12' },
+  { variant: 'footnote', spec: 'Size: 8 / Line-height: 10', text: 'Footnote 8' },
 ];
-
-/* ---------- shared styles ---------- */
-
-const container = {
-  maxWidth: 1200,
-  margin: '0 auto',
-};
-
-const section = (bg) => ({
-  backgroundColor: bg || 'transparent',
-  padding: 'var(--space-12) var(--space-10)',
-});
-
-const sectionInner = {
-  maxWidth: 1200,
-  margin: '0 auto',
-};
-
-const cardGrid = {
-  display: 'grid',
-  gridTemplateColumns: 'repeat(4, 1fr)',
-  gap: 'var(--space-4)',
-};
 
 /* ---------- sub-components ---------- */
 
-function SectionTitle({ title, description }) {
+function SpecRow({ variant, spec, text }) {
   return (
     <div style={{ marginBottom: 'var(--space-8)' }}>
-      <Typography variant="h3" as="h2" weight="extrabold" color="var(--color-green-700)">
+      {/* Spec label */}
+      <Typography variant="body-s" as="p" weight="medium" color="var(--color-grey-800)">
+        {spec}
+      </Typography>
+
+      {/* Divider */}
+      <div style={{
+        height: 1,
+        backgroundColor: 'var(--color-grey-300)',
+        marginTop: 'var(--space-2)',
+        marginBottom: 'var(--space-4)',
+      }} />
+
+      {/* 6 weight samples */}
+      <div style={{
+        display: 'grid',
+        gridTemplateColumns: 'repeat(6, 1fr)',
+        gap: 'var(--space-2)',
+      }}>
+        {weights.map((w) => (
+          <Typography
+            key={w.key}
+            variant={variant}
+            as="span"
+            weight={w.key}
+            color="var(--color-grey-800)"
+          >
+            {text}
+          </Typography>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function SectionTitle({ title, description }) {
+  return (
+    <div style={{ marginBottom: 'var(--space-6)' }}>
+      <Typography variant="h1" as="h2" weight="extrabold" color="var(--color-green-700)">
         {title}
       </Typography>
       <Typography
-        variant="body-m"
+        variant="h6"
         as="p"
         weight="regular"
-        color="var(--color-grey-600)"
-        style={{ marginTop: 'var(--space-2)', maxWidth: 720 }}
+        color="var(--color-grey-700)"
+        style={{ marginTop: 'var(--space-2)', maxWidth: 800 }}
       >
         {description}
       </Typography>
-    </div>
-  );
-}
-
-function VariantCard({ variant, label, sublabel, sampleText, weight = 'bold' }) {
-  return (
-    <div style={{
-      backgroundColor: 'var(--color-white)',
-      border: '1px solid var(--color-grey-150)',
-      borderRadius: 'var(--radius-xl)',
-      padding: 'var(--space-5)',
-      display: 'flex',
-      flexDirection: 'column',
-      gap: 'var(--space-3)',
-      overflow: 'hidden',
-    }}>
-      <div style={{
-        minHeight: 64,
-        display: 'flex',
-        alignItems: 'flex-end',
-      }}>
-        <Typography
-          variant={variant}
-          as="span"
-          weight={weight}
-          color="var(--color-grey-800)"
-          style={{ whiteSpace: 'nowrap' }}
-        >
-          {sampleText}
-        </Typography>
-      </div>
-
-      <div style={{
-        height: 1,
-        backgroundColor: 'var(--color-grey-100)',
-      }} />
-
-      <div>
-        <Typography variant="body-s" as="p" weight="semibold" color="var(--color-grey-800)">
-          {label}
-        </Typography>
-        <Typography variant="body-xs" as="p" weight="regular" color="var(--color-grey-500)" style={{ marginTop: 2 }}>
-          {sublabel}
-        </Typography>
-      </div>
-    </div>
-  );
-}
-
-function WeightRow({ variant, sampleText }) {
-  return (
-    <div style={{
-      display: 'grid',
-      gridTemplateColumns: 'repeat(6, 1fr)',
-      gap: 'var(--space-2)',
-      marginTop: 'var(--space-4)',
-    }}>
-      {weights.map((w) => (
-        <div key={w.key} style={{
-          backgroundColor: 'var(--color-white)',
-          border: '1px solid var(--color-grey-150)',
-          borderRadius: 'var(--radius-lg)',
-          padding: 'var(--space-3) var(--space-3)',
-          textAlign: 'center',
-        }}>
-          <Typography variant={variant} as="span" weight={w.key} color="var(--color-grey-800)">
-            {sampleText}
-          </Typography>
-          <Typography
-            variant="body-xs"
-            as="p"
-            weight="regular"
-            color="var(--color-grey-400)"
-            style={{ marginTop: 'var(--space-1)' }}
-          >
-            {w.label} ({w.num})
-          </Typography>
-        </div>
-      ))}
     </div>
   );
 }
@@ -166,165 +102,97 @@ function WeightRow({ variant, sampleText }) {
 
 export default function TypographyPage() {
   return (
-    <div>
-      {/* Hero header */}
+    <div style={{ maxWidth: 1200, margin: '0 auto' }}>
+
+      {/* ── Header (green bar) ── */}
       <div style={{
         backgroundColor: 'var(--color-green-50)',
-        borderTop: '6px solid var(--color-green-500)',
+        borderTop: '14px solid var(--color-green-500)',
         borderRadius: '20px 20px 0 0',
         padding: 'var(--space-10) var(--space-10) var(--space-12)',
+        marginBottom: 'var(--space-12)',
       }}>
-        <div style={container}>
-          <Typography variant="body-s" as="p" weight="bold" color="var(--color-green-700)">
-            Investment 360 Design System
-          </Typography>
-          <Typography
-            variant="h1"
-            as="h1"
-            weight="extrabold"
-            color="var(--color-grey-800)"
-            style={{ marginTop: 'var(--space-3)' }}
-          >
-            Typography
-          </Typography>
-          <Typography
-            variant="body-l"
-            as="p"
-            weight="regular"
-            color="var(--color-grey-700)"
-            style={{ marginTop: 'var(--space-3)', maxWidth: 720 }}
-          >
-            Inter is the core font of our brand. It provides a neutral, contemporary
-            look that scales beautifully from small interface labels to large hero
-            headlines. Its geometric shapes and balanced letterforms create a feeling
-            of confidence and clarity.
-          </Typography>
-        </div>
+        <Typography variant="h6" as="p" weight="bold" color="var(--color-grey-800)">
+          Investment 360
+        </Typography>
+        <Typography
+          variant="display-82"
+          as="h1"
+          weight="bold"
+          color="var(--color-grey-800)"
+          style={{ marginTop: 'var(--space-4)' }}
+        >
+          Typography
+        </Typography>
+        <Typography
+          variant="h6"
+          as="p"
+          weight="regular"
+          color="var(--color-grey-700)"
+          style={{ marginTop: 'var(--space-3)', maxWidth: 800 }}
+        >
+          Inter is the core font of our brand. It provides a neutral, contemporary
+          look that scales beautifully from small interface labels to large hero
+          headlines. Its geometric shapes and balanced letterforms create a feeling
+          of confidence and clarity essential for financial and real-estate
+          investment experiences.
+        </Typography>
       </div>
 
-      {/* Font weights overview */}
-      <div style={section('var(--color-white)')}>
-        <div style={sectionInner}>
-          <SectionTitle
-            title="Font Weights"
-            description="Six weight levels from Light (300) to Extra Bold (800) provide precise typographic control across every context."
-          />
-          <div style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(6, 1fr)',
-            gap: 'var(--space-3)',
-          }}>
-            {weights.map((w) => (
-              <div key={w.key} style={{
-                backgroundColor: 'var(--color-grey-50)',
-                borderRadius: 'var(--radius-xl)',
-                padding: 'var(--space-5) var(--space-4)',
-                textAlign: 'center',
-              }}>
-                <Typography variant="h2" as="span" weight={w.key} color="var(--color-grey-800)">
-                  Aa
-                </Typography>
-                <Typography variant="body-s" as="p" weight="medium" color="var(--color-grey-700)" style={{ marginTop: 'var(--space-2)' }}>
-                  {w.label}
-                </Typography>
-                <Typography variant="body-xs" as="p" weight="regular" color="var(--color-grey-400)">
-                  {w.num}
-                </Typography>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
+      {/* ── Display ── */}
+      <section style={{ marginBottom: 'var(--space-12)' }}>
+        <SectionTitle
+          title="Display"
+          description="Used when the font is big, expressive, attention-grabbing. Example: large banners, hero titles, section headers."
+        />
+        {displayRows.map((row) => (
+          <SpecRow key={row.variant} {...row} />
+        ))}
+      </section>
 
-      {/* Display */}
-      <div style={section('var(--color-grey-50)')}>
-        <div style={sectionInner}>
-          <SectionTitle
-            title="Display"
-            description="Used for big, expressive, attention-grabbing text. Large banners, hero titles, and section headers."
-          />
-          <div style={cardGrid}>
-            {displayVariants.map((d) => (
-              <VariantCard
-                key={d.variant}
-                variant={d.variant}
-                label={`Display ${d.size}`}
-                sublabel={`${d.size}px / ${d.lineHeight}px / ${d.tracking}`}
-                sampleText="Ag"
-              />
-            ))}
-          </div>
-          <WeightRow variant="display-82" sampleText="Display" />
-        </div>
-      </div>
+      {/* ── Heading ── */}
+      <section style={{ marginBottom: 'var(--space-12)' }}>
+        <SectionTitle
+          title="Heading"
+          description="Headings are used to structure pages, separate sections, introduce content areas, and guide users through hierarchy in both product screens and marketing pages."
+        />
+        {headingRows.map((row) => (
+          <SpecRow key={row.variant} {...row} />
+        ))}
+      </section>
 
-      {/* Headings */}
-      <div style={section('var(--color-white)')}>
-        <div style={sectionInner}>
-          <SectionTitle
-            title="Headings"
-            description="Headings structure pages, separate sections, introduce content areas, and guide users through hierarchy."
-          />
-          <div style={cardGrid}>
-            {headingVariants.map((h) => (
-              <VariantCard
-                key={h.variant}
-                variant={h.variant}
-                label={`${h.tag} — Heading`}
-                sublabel={`${h.size}px / ${h.lineHeight}px / ${h.tracking}`}
-                sampleText={`${h.tag}`}
-              />
-            ))}
-          </div>
-          <WeightRow variant="h4" sampleText="Heading" />
-        </div>
-      </div>
+      {/* ── Body (grey background) ── */}
+      <section style={{
+        backgroundColor: 'var(--color-grey-50)',
+        borderRadius: 'var(--radius-xl)',
+        padding: 'var(--space-10)',
+        marginBottom: 'var(--space-12)',
+      }}>
+        <SectionTitle
+          title="Body"
+          description="Body text is used for all main paragraphs, descriptions, explanations, and any long-form content that supports the headings throughout the interface."
+        />
+        {bodyRows.map((row) => (
+          <SpecRow key={row.variant} {...row} />
+        ))}
+      </section>
 
-      {/* Body */}
-      <div style={section('var(--color-grey-50)')}>
-        <div style={sectionInner}>
-          <SectionTitle
-            title="Body"
-            description="Body text for paragraphs, descriptions, explanations, and long-form content that supports the headings."
-          />
-          <div style={cardGrid}>
-            {bodyVariants.map((b) => (
-              <VariantCard
-                key={b.variant}
-                variant={b.variant}
-                label={b.name}
-                sublabel={`${b.size}px / ${b.lineHeight}px`}
-                sampleText="The quick brown fox jumps over the lazy dog"
-                weight="regular"
-              />
-            ))}
-          </div>
-          <WeightRow variant="body-m" sampleText="Body text sample" />
-        </div>
-      </div>
+      {/* ── Caption & Footnote (grey background) ── */}
+      <section style={{
+        backgroundColor: 'var(--color-grey-50)',
+        borderRadius: 'var(--radius-xl)',
+        padding: 'var(--space-10)',
+        marginBottom: 'var(--space-12)',
+      }}>
+        <SectionTitle
+          title="Caption &amp; Footnote"
+          description="Caption is used for small supporting text such as labels, metadata, helper notes, and subtle secondary information. Footnote is used for disclaimers, legal notices, fine print, and low-priority information that must remain accessible but not visually dominant."
+        />
+        {captionRows.map((row) => (
+          <SpecRow key={row.variant} {...row} />
+        ))}
+      </section>
 
-      {/* Caption & Footnote */}
-      <div style={section('var(--color-white)')}>
-        <div style={sectionInner}>
-          <SectionTitle
-            title="Caption & Footnote"
-            description="Small supporting text for labels, metadata, helper notes, disclaimers, legal notices, and low-priority information."
-          />
-          <div style={cardGrid}>
-            {captionVariants.map((c) => (
-              <VariantCard
-                key={c.variant}
-                variant={c.variant}
-                label={c.name}
-                sublabel={`${c.size}px / ${c.lineHeight}px${c.note ? ` / ${c.note}` : ''}`}
-                sampleText={c.name === 'Caption' ? 'CAPTION LABEL' : 'Footnote text'}
-                weight="medium"
-              />
-            ))}
-          </div>
-          <WeightRow variant="caption" sampleText="Caption" />
-        </div>
-      </div>
     </div>
   );
 }
