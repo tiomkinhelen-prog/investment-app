@@ -12,18 +12,18 @@ const weights = [
 ];
 
 const displayRows = [
-  { variant: 'display-128', spec: 'Size: 128 / Line-height: 136 / Letter spacing: -2%', text: 'Display' },
-  { variant: 'display-96', spec: 'Size: 96 / Line-height: 104 / Letter spacing: -2%', text: 'Display' },
-  { variant: 'display-82', spec: 'Size: 82 / Line-height: 90 / Letter spacing: -2%', text: 'Display' },
+  { variant: 'display-128', spec: 'Size: 128 / Line-height: 136 / Letter spacing: -2%', text: 'Display', extraTop: 60 },
+  { variant: 'display-96', spec: 'Size: 96 / Line-height: 104 / Letter spacing: -2%', text: 'Display', extraTop: 100 },
+  { variant: 'display-82', spec: 'Size: 82 / Line-height: 90 / Letter spacing: -2%', text: 'Display', extraTop: 100 },
 ];
 
 const headingRows = [
-  { variant: 'h1', spec: 'Size: 64 / Line-height: 74 / Letter spacing: -2%', text: 'H1 - Heading' },
-  { variant: 'h2', spec: 'Size: 48 / Line-height: 60 / Letter spacing: -1%', text: 'H2 - Heading' },
-  { variant: 'h3', spec: 'Size: 40 / Line-height: 52 / Letter spacing: -1%', text: 'H3 - Heading' },
-  { variant: 'h4', spec: 'Size: 32 / Line-height: 40 / Letter spacing: -1%', text: 'H4 - Heading' },
-  { variant: 'h5', spec: 'Size: 28 / Line-height: 36 / Letter spacing: -1%', text: 'H5 - Heading' },
-  { variant: 'h6', spec: 'Size: 24 / Line-height: 32 / Letter spacing: -1%', text: 'H6 - Heading' },
+  { variant: 'h1', spec: 'Size: 64 / Line-height: 74 / Letter spacing: -2%', text: 'H1 - Heading', extraTop: 60 },
+  { variant: 'h2', spec: 'Size: 48 / Line-height: 60 / Letter spacing: -1%', text: 'H2 - Heading', extraTop: 100 },
+  { variant: 'h3', spec: 'Size: 40 / Line-height: 52 / Letter spacing: -1%', text: 'H3 - Heading', extraTop: 100 },
+  { variant: 'h4', spec: 'Size: 32 / Line-height: 40 / Letter spacing: -1%', text: 'H4 - Heading', extraTop: 100 },
+  { variant: 'h5', spec: 'Size: 28 / Line-height: 36 / Letter spacing: -1%', text: 'H5 - Heading', extraTop: 100 },
+  { variant: 'h6', spec: 'Size: 24 / Line-height: 32 / Letter spacing: -1%', text: 'H6 - Heading', extraTop: 100 },
 ];
 
 const bodyRows = [
@@ -41,9 +41,9 @@ const captionRows = [
 
 /* ---------- sub-components ---------- */
 
-function SpecRow({ variant, spec, text }) {
+function SpecRow({ variant, spec, text, extraTop }) {
   return (
-    <div style={{ marginBottom: 'var(--space-8)' }}>
+    <div style={{ marginBottom: 'var(--space-8)', marginTop: extraTop || 0 }}>
       {/* Spec label */}
       <Typography variant="body-s" as="p" weight="medium" color="var(--color-grey-800)">
         {spec}
@@ -59,9 +59,12 @@ function SpecRow({ variant, spec, text }) {
 
       {/* 6 weight samples */}
       <div style={{
+        marginTop: 40,
         display: 'grid',
-        gridTemplateColumns: 'repeat(6, 1fr)',
-        gap: 'var(--space-2)',
+        gridTemplateColumns: 'repeat(3, 1fr)',
+        columnGap: 32,
+        rowGap: 42,
+        justifyItems: 'center',
       }}>
         {weights.map((w) => (
           <Typography
@@ -81,19 +84,29 @@ function SpecRow({ variant, spec, text }) {
 
 function SectionTitle({ title, description }) {
   return (
-    <div style={{ marginBottom: 'var(--space-6)' }}>
-      <Typography variant="h1" as="h2" weight="extrabold" color="var(--color-green-700)">
+    <div style={{ marginBottom: 76 }}>
+      <div style={{
+        fontFamily: 'var(--font-family)',
+        fontWeight: 'var(--font-weight-bold)',
+        fontSize: 'var(--font-size-h5)',
+        lineHeight: 'var(--line-height-h5)',
+        color: 'var(--color-grey-800)',
+        margin: 0,
+        marginBottom: 24,
+      }}>
         {title}
-      </Typography>
-      <Typography
-        variant="h6"
-        as="p"
-        weight="regular"
-        color="var(--color-grey-700)"
-        style={{ marginTop: 'var(--space-2)', maxWidth: 800 }}
-      >
+      </div>
+      <p style={{
+        fontFamily: 'var(--font-family)',
+        fontWeight: 'var(--font-weight-regular)',
+        fontSize: 'var(--font-size-body-m)',
+        lineHeight: 'var(--line-height-body-m)',
+        color: 'var(--color-grey-700)',
+        maxWidth: 1349,
+        margin: 0,
+      }}>
         {description}
-      </Typography>
+      </p>
     </div>
   );
 }
@@ -102,45 +115,60 @@ function SectionTitle({ title, description }) {
 
 export default function TypographyPage() {
   return (
-    <div style={{ maxWidth: 1200, margin: '0 auto' }}>
+    <div>
 
-      {/* ── Header (green bar) ── */}
+      {/* ── Header (green banner) ── */}
       <div style={{
         backgroundColor: 'var(--color-green-50)',
-        borderTop: '14px solid var(--color-green-500)',
-        borderRadius: '20px 20px 0 0',
-        padding: 'var(--space-10) var(--space-10) var(--space-12)',
-        marginBottom: 'var(--space-12)',
+        borderTop: '14px solid var(--color-green-600)',
+        borderRadius: 'var(--radius-lg)',
+        padding: '40px 48px',
+        marginBottom: 40,
       }}>
-        <Typography variant="h6" as="p" weight="bold" color="var(--color-grey-800)">
+        <div style={{
+          fontFamily: 'var(--font-family)',
+          fontWeight: 'var(--font-weight-medium)',
+          fontSize: 'var(--font-size-body-s)',
+          lineHeight: 'var(--line-height-body-s)',
+          color: 'var(--color-green-700)',
+          marginBottom: 24,
+        }}>
           Investment 360
-        </Typography>
-        <Typography
-          variant="display-82"
-          as="h1"
-          weight="bold"
-          color="var(--color-grey-800)"
-          style={{ marginTop: 'var(--space-4)' }}
-        >
-          Typography
-        </Typography>
-        <Typography
-          variant="h6"
-          as="p"
-          weight="regular"
-          color="var(--color-grey-700)"
-          style={{ marginTop: 'var(--space-3)', maxWidth: 800 }}
-        >
+        </div>
+        <h2 style={{
+          fontFamily: 'var(--font-family)',
+          fontWeight: 'var(--font-weight-bold)',
+          fontSize: 'var(--font-size-h3)',
+          lineHeight: 'var(--line-height-h3)',
+          color: 'var(--color-grey-800)',
+          margin: '0 0 24px',
+        }}>
+          {'\u{1F524}'} Typography
+        </h2>
+        <p style={{
+          fontFamily: 'var(--font-family)',
+          fontWeight: 'var(--font-weight-regular)',
+          fontSize: 'var(--font-size-body-m)',
+          lineHeight: 'var(--line-height-body-m)',
+          color: 'var(--color-grey-700)',
+          maxWidth: 1349,
+          margin: 0,
+        }}>
           Inter is the core font of our brand. It provides a neutral, contemporary
           look that scales beautifully from small interface labels to large hero
           headlines. Its geometric shapes and balanced letterforms create a feeling
           of confidence and clarity essential for financial and real-estate
           investment experiences.
-        </Typography>
+        </p>
       </div>
 
       {/* ── Display ── */}
-      <section style={{ marginBottom: 'var(--space-12)' }}>
+      <section style={{
+        backgroundColor: 'var(--color-grey-50)',
+        borderRadius: 'var(--radius-xl)',
+        padding: 'var(--space-10)',
+        marginBottom: 40,
+      }}>
         <SectionTitle
           title="Display"
           description="Used when the font is big, expressive, attention-grabbing. Example: large banners, hero titles, section headers."
@@ -150,8 +178,18 @@ export default function TypographyPage() {
         ))}
       </section>
 
+      {/* ── Divider ── */}
+      <div style={{ marginBottom: 40, marginTop: 40 }}>
+        <div style={{ width: '100%', maxWidth: 2212, height: 1, backgroundColor: 'var(--color-grey-150)' }} />
+      </div>
+
       {/* ── Heading ── */}
-      <section style={{ marginBottom: 'var(--space-12)' }}>
+      <section style={{
+        backgroundColor: 'var(--color-grey-50)',
+        borderRadius: 'var(--radius-xl)',
+        padding: 'var(--space-10)',
+        marginBottom: 40,
+      }}>
         <SectionTitle
           title="Heading"
           description="Headings are used to structure pages, separate sections, introduce content areas, and guide users through hierarchy in both product screens and marketing pages."
@@ -161,12 +199,17 @@ export default function TypographyPage() {
         ))}
       </section>
 
+      {/* ── Divider ── */}
+      <div style={{ marginBottom: 40 }}>
+        <div style={{ width: '100%', maxWidth: 2212, height: 1, backgroundColor: 'var(--color-grey-150)' }} />
+      </div>
+
       {/* ── Body (grey background) ── */}
       <section style={{
         backgroundColor: 'var(--color-grey-50)',
         borderRadius: 'var(--radius-xl)',
         padding: 'var(--space-10)',
-        marginBottom: 'var(--space-12)',
+        marginBottom: 40,
       }}>
         <SectionTitle
           title="Body"
@@ -177,12 +220,17 @@ export default function TypographyPage() {
         ))}
       </section>
 
+      {/* ── Divider ── */}
+      <div style={{ marginBottom: 40 }}>
+        <div style={{ width: '100%', maxWidth: 2212, height: 1, backgroundColor: 'var(--color-grey-150)' }} />
+      </div>
+
       {/* ── Caption & Footnote (grey background) ── */}
       <section style={{
         backgroundColor: 'var(--color-grey-50)',
         borderRadius: 'var(--radius-xl)',
         padding: 'var(--space-10)',
-        marginBottom: 'var(--space-12)',
+        marginBottom: 40,
       }}>
         <SectionTitle
           title="Caption &amp; Footnote"

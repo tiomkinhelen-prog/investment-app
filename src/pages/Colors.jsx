@@ -147,22 +147,27 @@ const gradientSwatches = [
   {
     label: 'Grey',
     gradient: 'linear-gradient(-63.9deg, #454D5E 3.68%, #737A86 97.59%)',
+    colors: ['#454D5E', '#737A86'],
   },
   {
     label: 'Orange',
     gradient: 'linear-gradient(-59.9deg, #FF3D00 3.64%, #FF6433 96.45%)',
+    colors: ['#FF3D00', '#FF6433'],
   },
   {
     label: 'Magenta',
     gradient: 'linear-gradient(-60.2deg, #AA00C7 3.67%, #D500F9 97.23%)',
+    colors: ['#AA00C7', '#D500F9'],
   },
   {
     label: 'Deep Purple',
     gradient: 'linear-gradient(-60.4deg, #5119CC 7.42%, #844CFF 97.22%)',
+    colors: ['#5119CC', '#844CFF'],
   },
   {
     label: 'Blue',
     gradient: 'linear-gradient(-61.3deg, #2161CC 1.90%, #2979FF 95.09%)',
+    colors: ['#2161CC', '#2979FF'],
   },
 ]
 
@@ -172,18 +177,18 @@ function Swatch({ varName, hex, hasBorder }) {
     <div>
       <div style={{
         backgroundColor: `var(${varName})`,
-        width: 192,
-        height: 106,
-        borderRadius: 20,
+        width: 120,
+        height: 64,
+        borderRadius: 12,
         border: hasBorder ? '1px solid var(--color-grey-150)' : 'none',
         boxSizing: 'border-box',
       }} />
-      <div style={{ marginTop: 24 }}>
+      <div style={{ marginTop: 12 }}>
         <div style={{
           fontFamily: 'var(--font-family)',
           fontWeight: 'var(--font-weight-bold)',
-          fontSize: 20,
-          lineHeight: '24px',
+          fontSize: 14,
+          lineHeight: '18px',
           color: '#000000',
         }}>
           {hex.replace('#', '')}
@@ -199,17 +204,17 @@ function ShadeSwatch({ shade, hex, varName }) {
     <div>
       <div style={{
         backgroundColor: `var(${varName})`,
-        width: 192,
-        height: 106,
-        borderRadius: 20,
+        width: 120,
+        height: 64,
+        borderRadius: 12,
         boxSizing: 'border-box',
       }} />
-      <div style={{ marginTop: 24 }}>
+      <div style={{ marginTop: 12 }}>
         <div style={{
           fontFamily: 'var(--font-family)',
           fontWeight: 'var(--font-weight-bold)',
-          fontSize: 20,
-          lineHeight: '24px',
+          fontSize: 14,
+          lineHeight: '18px',
           color: '#000000',
         }}>
           {shade}
@@ -217,8 +222,8 @@ function ShadeSwatch({ shade, hex, varName }) {
         <div style={{
           fontFamily: 'var(--font-family)',
           fontWeight: 'var(--font-weight-regular)',
-          fontSize: 20,
-          lineHeight: '24px',
+          fontSize: 14,
+          lineHeight: '18px',
           color: '#000000',
         }}>
           {hex}
@@ -274,7 +279,7 @@ function ColorSection({ name, prefix, desc, shades }) {
       {/* Swatches */}
       <div style={{
         display: 'flex',
-        gap: 33,
+        gap: 16,
       }}>
         {shades.map((s) => (
           <ShadeSwatch
@@ -379,24 +384,24 @@ export default function Colors() {
 
         <div style={{
           display: 'flex',
-          gap: 33,
+          gap: 16,
         }}>
           {foundationSwatches.map((s) => (
             <div key={s.varName}>
               <div style={{
                 backgroundColor: `var(${s.varName})`,
-                width: 192,
-                height: 106,
-                borderRadius: 20,
+                width: 120,
+                height: 64,
+                borderRadius: 12,
                 border: s.hasBorder ? '1px solid var(--color-grey-150)' : 'none',
                 boxSizing: 'border-box',
               }} />
-              <div style={{ marginTop: 24 }}>
+              <div style={{ marginTop: 12 }}>
                 <div style={{
                   fontFamily: 'var(--font-family)',
                   fontWeight: 'var(--font-weight-bold)',
-                  fontSize: 20,
-                  lineHeight: '24px',
+                  fontSize: 14,
+                  lineHeight: '18px',
                   color: '#000000',
                 }}>
                   {s.label}
@@ -404,8 +409,8 @@ export default function Colors() {
                 <div style={{
                   fontFamily: 'var(--font-family)',
                   fontWeight: 'var(--font-weight-regular)',
-                  fontSize: 20,
-                  lineHeight: '24px',
+                  fontSize: 14,
+                  lineHeight: '18px',
                   color: '#000000',
                 }}>
                   {s.hex}
@@ -437,25 +442,34 @@ export default function Colors() {
 
         <div style={{
           display: 'flex',
-          gap: 33,
+          gap: 16,
         }}>
           {gradientSwatches.map((s) => (
             <div key={s.label}>
               <div style={{
                 backgroundImage: s.gradient,
-                width: 192,
-                height: 106,
-                borderRadius: 20,
+                width: 120,
+                height: 64,
+                borderRadius: 12,
               }} />
-              <div style={{ marginTop: 24 }}>
+              <div style={{ marginTop: 12 }}>
                 <div style={{
                   fontFamily: 'var(--font-family)',
                   fontWeight: 'var(--font-weight-bold)',
-                  fontSize: 20,
-                  lineHeight: '24px',
+                  fontSize: 14,
+                  lineHeight: '18px',
                   color: '#000000',
                 }}>
                   {s.label}
+                </div>
+                <div style={{
+                  fontFamily: 'var(--font-family)',
+                  fontWeight: 'var(--font-weight-regular)',
+                  fontSize: 14,
+                  lineHeight: '18px',
+                  color: '#000000',
+                }}>
+                  {s.colors.join(' → ')}
                 </div>
               </div>
             </div>
